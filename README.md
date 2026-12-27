@@ -10,10 +10,10 @@ requests are refused and escalated to a qualified reviewer.
 
 ## Team
 - Divyanshu Singh Chauhan — leader / product & research
-- Aditya Jarwal (Maverick) — ML / CV
-- Frontend — TBD
-- Backend + voice — TBD
-- Design + deck + testing — TBD
+- Nayan Prakash — ML / CV
+- Frontend — Raghuvansh Bhushan
+- Backend + voice — Neeraj Prasad
+- Design + deck + testing — Aditya Jarwal
 
 ## Stack (planned)
 Next.js + Tailwind (Vercel) · FastAPI · Supabase · Sarvam Saaras codemix STT ·
