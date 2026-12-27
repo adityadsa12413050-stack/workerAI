@@ -1,0 +1,92 @@
+{
+  "task_id": "solar-meter-inspection-v1",
+  "title": "Rooftop solar / meter service inspection",
+  "language": "hinglish",
+  "items": [
+    {
+      "id": "site_arrival",
+      "label": "Arrived at correct site",
+      "evidence": [
+        "voice_note",
+        "site_photo"
+      ],
+      "validation": [
+        "site_id_matches_job_sheet"
+      ],
+      "retake_prompt": "Site photo saaf nahi hai, dobara lo."
+    },
+    {
+      "id": "nameplate_serial",
+      "label": "Nameplate / serial number",
+      "evidence": [
+        "photo"
+      ],
+      "validation": [
+        "ocr_serial_matches_job_sheet",
+        "photo_readable"
+      ],
+      "retake_prompt": "Serial number photo blur hai, dobara lo."
+    },
+    {
+      "id": "meter_reading",
+      "label": "Meter / inverter reading",
+      "evidence": [
+        "photo",
+        "spoken_reading"
+      ],
+      "validation": [
+        "ocr_value_matches_spoken",
+        "value_in_allowed_range"
+      ],
+      "retake_prompt": "Reading match nahi ho rahi, photo aur bol kar dobara confirm karo."
+    },
+    {
+      "id": "unit_condition",
+      "label": "Panel / unit condition",
+      "evidence": [
+        "photo",
+        "voice_note"
+      ],
+      "validation": [
+        "photo_readable",
+        "condition_field_filled"
+      ],
+      "retake_prompt": "Condition photo saaf nahi hai, dobara lo."
+    },
+    {
+      "id": "work_performed",
+      "label": "Work performed",
+      "evidence": [
+        "voice_note",
+        "after_photo"
+      ],
+      "validation": [
+        "action_field_filled",
+        "after_photo_present"
+      ],
+      "retake_prompt": "Kaam ke baad ki photo missing hai, abhi lo."
+    },
+    {
+      "id": "sign_off",
+      "label": "Worker sign-off",
+      "evidence": [
+        "voice_confirmation"
+      ],
+      "validation": [
+        "unresolved_items_listed_before_signoff"
+      ],
+      "retake_prompt": "Sign-off se pehle pending items confirm karo."
+    }
+  ],
+  "item_states": [
+    "verified",
+    "missing",
+    "contradictory",
+    "escalated"
+  ],
+  "never_do": [
+    "safety_certification",
+    "declare_official_eligibility"
+  ],
+  "escalation": "Safety or certification requests are refused and escalated to a qualified reviewer."
+}
